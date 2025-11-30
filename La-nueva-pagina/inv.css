@@ -1,0 +1,266 @@
+/* ========== RESET + LAYOUT ========== */
+* { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+}
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Poppins", system-ui, sans-serif;
+}
+body {
+    overflow: hidden;
+    background-image: url('imagenes/fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========== PANTALLAS ========== */
+.screen {
+    height: 100vh;
+    width: 100vw;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.25));
+}
+.screen.activa { display: flex; }
+
+.center-column {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+    text-align: center;
+}
+
+.big-title {
+    font-size: 28px;
+    letter-spacing: 1.2px;
+    margin: 0 12px;
+}
+.subtitle {
+    opacity: 0.95;
+    max-width: 420px;
+}
+
+/* BOTONES */
+.primary-btn {
+    border: none;
+    border-radius: 28px;
+    padding: 12px 28px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ========== CARRUSEL ========== */
+.titulo-seleccion {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.carousel-wrap {
+    width: 100%;
+    margin-top: -50px; /* Súbelo o bájalo ajustando el número */
+    height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-viewport {
+    width: 92vw;
+    max-width: 900px;
+    height: 65vh;
+    max-height: 520px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* TRACK */
+.carousel-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 32px;
+    transition: transform 0.45s cubic-bezier(.25,1,.5,1);
+    padding: 0 12px;
+}
+
+/* ITEM DEL CARRUSEL */
+.carousel-item {
+    flex: 0 0 70%;
+    max-width: 70%;
+    height: 100%;
+
+    /* 🔵 ESTO ES NECESARIO: solo sirve para redondear, NO pone fondo */
+    border-radius: 32px;
+    overflow: hidden;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* ❌ ANTES: tenías fondo blanco translúcido (lo quitamos) */
+    background: none !important;
+
+    /* ❌ Quitamos la sombra que parecía un fondo detrás de la imagen */
+    box-shadow: none;
+
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 🔥 IMAGEN REDONDEADA, SIN RECORTE Y SIN FONDO */
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;     /* Muestra TODA la imagen */
+    border-radius: inherit;  /* Esquinas redondeadas reales */
+    display: block;
+    background: none !important;
+}
+
+/* CENTRO */
+.carousel-item.centro {
+    transform: scale(1.18);
+    z-index: 10;
+    filter: brightness(1.05);
+}
+
+/* ========== RESPONSIVO ========== */
+@media (min-width: 900px) {
+    .carousel-viewport { height: 420px; }
+    .carousel-item { 
+        flex-basis: 46%; 
+        max-width: 46%; 
+        height: 90%;
+    }
+    .big-title { font-size: 40px; }
+}
+
+/* ========== OVERLAY DE CONFIRMACIÓN ========== */
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+}
+
+.confirm-overlay.hidden { display: none; }
+
+.confirm-box {
+    background: #080808;
+    padding: 26px;
+    border-radius: 16px;
+    max-width: 320px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+
+    /* 🔥 BORDE DEGRADADO */
+    border: 3px solid transparent;
+    background-image: 
+        linear-gradient(#080808, #080808), 
+        linear-gradient(135deg, #79003b, #ff00cc);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+
+.confirm-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.yes-btn,
+.no-btn {
+    border: none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.yes-btn {
+    background: rgb(134, 0, 82);
+    color: rgb(255, 255, 255);
+}
+
+.no-btn {
+    background: rgb(134, 0, 82);
+    color: white;
+}
+
+/* Barra superior */
+.top-bar {
+    width: 100%;
+    height: 70px;
+    background: #000000; /* barra negra */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centra el contenido */
+    padding: 0 20px;
+    border-bottom: 3px solid #79003d;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    position: relative;
+}
+
+/* Logo fijo a la izquierda */
+.top-logo {
+    position: absolute;
+    left: 20px;
+    height: 48px;
+    width: auto;
+    border-radius: 8px; /* opcional */
+}
+
+/* Título centrado */
+.event-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Título grande (ELIGE A TU FAVORITO) */
+.titulo-seleccion {
+    margin-top: 20px;
+    font-size: 34px;   /* Más grande */
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+/* Texto secundario (más pequeño) */
+.subtexto-seleccion {
+    margin-top: 20px;
+    margin-bottom: 1px;
+    font-size: 16px;   /* Más pequeño */
+    opacity: 0.9;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 20px;
+}
