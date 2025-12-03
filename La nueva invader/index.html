@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Votación</title>
+    <link rel="stylesheet" href="inv.css" />
+</head>
+<body>
+    <div class="top-bar">
+      <img src="imagenes/LOGO.png" alt="Logo" class="top-logo">
+      <span class="event-title">INVADER AWARDS</span>
+  </div>
+
+  
+    <!-- ========== PANTALLA 1: INICIO ========== -->
+    <section id="pantalla-inicio" class="screen activa">
+        <div class="center-column">
+            <h1 class="big-title">¡Listo para votar!</h1>
+            <p class="subtitle">Selecciona tu equipo favorito en la siguiente pantalla</p>
+            <button id="btn-ir-votar" class="primary-btn">Vamos a votar</button>
+        </div>
+    </section>
+
+<section id="pantalla-votar" class="screen">
+
+    <h2 class="titulo-seleccion">ELIGE A TU FAVORITO</h2>
+
+    <!-- 🔵 Texto secundario (puedes cambiarlo cuando quieras) -->
+    <p class="subtexto-seleccion">Bienvenido a la votación official</p>
+    <p class="subtexto-seleccion">de los Invader Awards. Un espacio donde la</p>
+    <p class="subtexto-seleccion">comunidad reconoce excelencia y creatividad.</p>
+
+    <div class="carousel-wrap">
+        <div class="carousel-viewport">
+            <div id="carousel-track" class="carousel-track">
+
+                <!-- ITEMS -->
+                <div class="carousel-item">
+                    <img src="imagenes/Infanthia.png" alt="Infanthia" data-title="Infanthia">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/ALUX.png" alt="ALUX" data-title="ALUX">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/ANIMA PROJECT.png" alt="ANIMA PROJECT" data-title="ANIMA PROJECT">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/HYPERREAL STUDIO.png" alt="HYPERREAL" data-title="HYPERREAL STUDIO">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="imagenes/Forensic Clue.png" alt="Forensic Clue" data-title="Forensic Clue">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- ========== PANTALLA 3: GRACIAS ========== -->
+    <section id="pantalla-gracias" class="screen">
+        <div class="center-column">
+            <h1 class="big-title">¡Gracias por tu voto!</h1>
+            <p class="subtitle">Tu participación ha sido registrada correctamente.</p>
+        </div>
+    </section>
+
+
+    <div id="confirmOverlay" class="confirm-overlay hidden">
+        <div class="confirm-box">
+            <h3 id="confirmTitle">Confirmar voto</h3>
+            <p id="confirmText">¿Deseas confirmar tu voto?</p>
+
+            <div class="confirm-buttons">
+                <button id="confirmYes" class="yes-btn">Sí</button>
+                <button id="confirmNo" class="no-btn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="inv.js"></script>
+</body>
+</html>
